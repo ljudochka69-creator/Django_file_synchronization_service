@@ -187,12 +187,12 @@ def configure_program():
     except requests.RequestException:
         print("Не удалось подключиться к Яндекс.Диску. Проверьте токен доступа и интернет.")
         sys.exit(1)
-    return local_path, storage, logger, period
+    return local_path, storage, logger, period, log_path
 
 
 def main():
     """Настраивает программу и запускает бесконечный цикл синхронизации."""
-    local_path, storage, logger, period = configure_program()
+    local_path, storage, logger, period, log_path = configure_program()
     logger.info("Программа запущена. Синхронизируемая папка: %s", local_path)
     print(f"Синхронизация папки {local_path} запущена. Лог: {log_path}")
     while True:
